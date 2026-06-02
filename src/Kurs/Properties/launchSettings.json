@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Kurs": {
+      "commandName": "Project",
+      "commandLineArgs": "--WebApi:BindingAddress=\"127.0.0.1:80\""
+    }
+  }
+}

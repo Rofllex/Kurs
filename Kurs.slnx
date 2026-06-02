@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Kurs.DAL.SQLite/Kurs.DAL.SQLite.csproj" Id="1d686b0f-ebc5-4c52-a20f-3b74c438344f" />
+    <Project Path="src/Kurs.DAL/Kurs.DAL.csproj" Id="284389e3-ec18-4310-951e-0c5bece6aec2" />
+    <Project Path="src/Kurs.InMemoryDb/Kurs.InMemoryDb.csproj" Id="2c3d6d6a-99ec-4aaa-8bfe-8c62d6ab383e" />
+    <Project Path="src/Kurs.Plugin.Contract/Kurs.Plugin.Contract.csproj" />
+    <Project Path="src/Kurs.WebApi/Kurs.WebApi.csproj" Id="6043fc3a-5eb2-4f28-bd8e-54567d893cfd" />
+  </Folder>
+  <Project Path="Kurs.App/Kurs.App.csproj" Id="16463da8-4a8f-41a8-8060-dc7c54201fca" />
+  <Project Path="src/Kurs.Domain/Kurs.Domain.csproj" Id="7b07f0f8-a329-4baa-9ee3-42b2047eeaaa" />
+  <Project Path="src/Kurs/Kurs.csproj" />
+</Solution>

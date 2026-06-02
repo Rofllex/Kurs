@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Kurs.App\Kurs.App.csproj" />
+    <ProjectReference Include="..\Kurs.Plugin.Contract\Kurs.Plugin.Contract.csproj" />
+  </ItemGroup>
+
+	<Target Name="CopyPluginToMainApplication" AfterTargets="PostBuildEvent">
+		<Exec Command="xcopy /s/y/e .\bin\$(Configuration)\$(TargetFramework)\ ..\Kurs\bin\$(Configuration)\$(TargetFramework)\Plugins\InMemoryDb\" />
+	</Target>
+</Project>
