@@ -19,6 +19,7 @@ namespace Kurs
             var users = host.Services.GetRequiredService<IUserRepository>();
             var wallets = host.Services.GetRequiredService<IWalletRepository>();
             var books = host.Services.GetRequiredService<IBookRepository>();
+            var authors = host.Services.GetRequiredService<IAuthorRepository>();
 
             int i = 1;
             foreach (var user in new List<User>()
@@ -37,12 +38,44 @@ namespace Kurs
             {
                 var dbUser = await users.AddAsync(user, default);
                 var wallet = await wallets.CreateAsync(new Wallet(0, dbUser, 0), default);
-                await wallets.ReplenishAsync(wallet, 50.0m * (i++), default);
+                await wallets.ReplenishAsync(wallet, 500.0m * (i++), default);
             }
 
 
+            {
+                List<Author> authorsList = new List<Author>()
+                {
+                    new Author(1, "Федор", "Достоевский", new DateTime(1821, 11, 11)),
+                    new Author(2, "Лев", "Толстой", new DateTime(1828, 9, 9)),
+                    new Author(3, "Михаил", "Булгаков", new DateTime(1891, 5, 15)),
+                    new Author(4, "Джордж", "Оруэлл", new DateTime(1903, 6, 25)),
+                    new Author(5, "Рэй", "Брэдбери", new DateTime(1920, 8, 22))
+                };
 
 
+                for (i = 0; i < authorsList.Count; ++i)
+                    authorsList[i] = await authors.AddAuthorAsync(authorsList[i], default);
+
+                List<Book> booksList = new List<Book>()
+                {
+                    new Book(1, "Преступление и наказание", authorsList[0], 150.00m),
+                    new Book(2, "Идиот", authorsList[0], 120.00m),
+
+                    new Book(3, "Война и мир", authorsList[1], 150.00m),
+                    new Book(4, "Анна Каренина", authorsList[1], 100.00m),
+
+                    new Book(5, "Мастер и Маргарита", authorsList[2], 150.00m),
+                    new Book(6, "Собачье сердце", authorsList[2], 140.00m),
+
+                    new Book(7, "1984", authorsList[3], 180.00m),
+                    new Book(8, "Скотный двор", authorsList[3], 130.00m),
+
+                    new Book(9, "451 градус по Фаренгейту", authorsList[4], 100.00m),
+                    new Book(10, "Марсианские хроники", authorsList[4], 170.00m)
+                };
+                for (i = 0; i < booksList.Count; ++i)
+                    booksList[i] = await books.AddBookAsync(booksList[i], default);
+            }
 
             await host.RunAsync();
         }
@@ -61,6 +94,10 @@ namespace Kurs
                 foreach (var plugin in LoadPlugins(appDirectoryPath, pluginsPath, builder.Services, default))
                     Console.Write("Плагин '{0}' успешно загружен. Сборка: {1}", plugin.Name, plugin.GetType().Assembly);
             }
+
+            builder.Services.AddTransient<BookService>();
+            builder.Services.AddTransient<BookStoreService>();
+
             return builder.Build();
         }
 

@@ -35,5 +35,12 @@ namespace Kurs.InMemoryDb
             _dbContext.Users[user.Id] = new User(user.Id, user.FirstName, user.LastName, user.BirthDate);
             return Task.CompletedTask;
         }
+
+        public Task<User?> GetByIdAsync(int userId, CancellationToken ct)
+        {
+            ct.ThrowIfCancellationRequested();
+            _ = _dbContext.Users.TryGetValue(userId, out User? user);
+            return Task.FromResult(user);
+        }
     }
 }

@@ -46,5 +46,12 @@ namespace Kurs.InMemoryDb
             _dbContext.Wallets[wallet.Id] = new Wallet(wallet.Id, wallet.Owner, _dbContext.Wallets[wallet.Id].Balance + amount);
             return Task.CompletedTask;
         }
+
+        public Task SetBalanceAsync(Wallet wallet, decimal newBalance, CancellationToken ct)
+        {
+            ct.ThrowIfCancellationRequested();
+            _dbContext.Wallets[wallet.Id] = new Wallet(wallet.Id, wallet.Owner, newBalance);
+            return Task.CompletedTask;
+        }
     }
 }

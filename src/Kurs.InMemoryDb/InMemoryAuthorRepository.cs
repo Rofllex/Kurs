@@ -12,12 +12,12 @@ namespace Kurs.InMemoryDb
             _dbContext = dbContext;
         }
 
-        public Task AddAuthorAsync(Author author, CancellationToken ct)
+        public Task<Author> AddAuthorAsync(Author author, CancellationToken ct)
         {
             ct.ThrowIfCancellationRequested();
             int idx = _dbContext.GetNewIndex();
-            _dbContext.Authors[idx] = new Author(idx, author.FirstName, author.LastName, author.BirthDate);
-            return Task.CompletedTask;
+            Author createdAuthor = _dbContext.Authors[idx] = new Author(idx, author.FirstName, author.LastName, author.BirthDate);
+            return Task.FromResult(createdAuthor);
         }
 
         public Task<IEnumerable<Author>> GetAsync(int offset, int count, CancellationToken ct)
@@ -33,6 +33,11 @@ namespace Kurs.InMemoryDb
                 throw new Exception("Unrecognized author id");
             _dbContext.Authors[author.Id] = new Author(author.Id, author.FirstName, author.LastName, author.BirthDate);
             return Task.CompletedTask;
+        }
+
+        public Task<Author> GetByIdAsync(int authorId, CancellationToken ct)
+        {
+            return Task.FromResult(_dbContext.Authors[authorId]);
         }
     }
 }
